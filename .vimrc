@@ -323,3 +323,46 @@ augroup SyntaxSettings
   autocmd BufNewFile,BufRead *.tsx set filetype=typescript
   autocmd BufNewFile,BufRead *.test.tsx set filetype=typescript
 augroup END
+
+let s:syntastic_json_validator = "jsonlint" " Or use "json-formatter"
+if executable(s:syntastic_json_validator)
+  let s:syntastic_json_validator_cmd = s:syntastic_json_validator . " %:b"
+else
+  let s:syntastic_json_validator_cmd = "echo 'jsonlint or json-formatter not found'"  " Placeholder
+endif
+
+
+
+" Add validator to syntastic configuration for JSON files
+augroup syntastic_json_validator
+  autocmd!
+  autocmd BufWritePre .json :SyntasticCheck
+augroup end
+
+nnoremap <Right> :cnext<CR>
+nnoremap <Left>  :cprev<CR>
+
+"https://vi.stackexchange.com/questions/25086/vim-hangs-when-i-open-a-typescript-file
+set re=2
+
+if has('nvim')
+  let g:deoplete#enable_at_startup = 1
+  call deoplete#custom#option('omni_patterns', { 'go': '[^. *\t]\.\w*' })
+endif
+
+
+" === Markdown Prose Mode ===
+augroup MarkdownProse
+    autocmd!
+    " Trigger on markdown filetype
+    autocmd FileType markdown setlocal wrap linebreak nolist breakindent
+    " Enable spellcheck (US English)
+    autocmd FileType markdown setlocal spell spelllang=en_us
+
+    " Fix navigation: move by visual lines instead of physical lines
+    autocmd FileType markdown nnoremap <buffer> j gj
+    autocmd FileType markdown nnoremap <buffer> k gk
+
+    " Optional: Ensure .md files are always recognized as markdown
+    autocmd BufNewFile,BufRead *.md set filetype=markdown
+augroup END
