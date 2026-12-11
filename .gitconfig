@@ -6,5 +6,5 @@
 
 [alias]
 	co = checkout
-  cm = commit -m
+  cm = commit
   p = push
