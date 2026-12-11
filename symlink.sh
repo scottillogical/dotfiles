@@ -2,6 +2,8 @@
 mv ~/.bashrc ~/.bashrc.bak
 set -eoux
 mkdir -p ~/bin
+mkdir -p ~/.codex
+ln -sfn ~/dotfiles/.codex/hooks.json ~/.codex/hooks.json
 
 
 ln -fs ~/dotfiles/.ackrc ~/.ackrc

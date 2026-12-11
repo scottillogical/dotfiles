@@ -1,8 +1,5 @@
-# ANTIGEN CONFIG BELOW
-alias k=kubectl
-alias s=savkube
-alias nvim=vim
 source ~/dotfiles/antigen.zsh
+# ANTIGEN CONFIG BELOW
 antigen use oh-my-zsh
 antigen theme robbyrussell
 antigen bundle MichaelAquilina/zsh-auto-notify
@@ -51,6 +48,11 @@ export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
 export PATH="$HOMEBREW_PREFIX/opt/coreutils/libexec/gnubin:$PATH"
 export PATH="~/Library/Python/3.8/bin:$PATH"
 
+# Git shortcuts
+alias k=kubectl
+alias s=savkube
+alias nvim=vim
+alias g=git
 
 
 # Go
@@ -126,44 +128,20 @@ export LDFLAGS="-L/opt/homebrew/opt/libffi/lib"
 export CPPFLAGS="-I/opt/homebrew/opt/libffi/include"
 export PKG_CONFIG_PATH="/opt/homebrew/opt/libffi/lib/pkgconfig"
 
-# pipx
 export PATH="$HOME/.local/bin:$PATH"
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-source "$HOME/.sdkman/bin/sdkman-init.sh"
 export PATH="$HOME/bin:$PATH"
 export DOCKER_DEFAULT_PLATFORM=linux/amd64
-# place this after nvm initialization!
-#autoload -U add-zsh-hook
-
-#export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
-#[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
-#load-nvmrc() {
-#  local nvmrc_path
-#  nvmrc_path="$(nvm_find_nvmrc)"
-
-#  echo $nvmrc_path
-#  echo "$(nvm version)"
-#  if [ -n "$nvmrc_path" ]; then
-#    local nvmrc_node_version
-#    nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
-
-#    if [ "$nvmrc_node_version" = "N/A" ]; then
-#      nvm install
-#    elif [ "$nvmrc_node_version" != "$(nvm version)" ]; then
-#      nvm use
-#    fi
-#  elif [ -n "$(PWD=$OLDPWD nvm_find_nvmrc)" ] && [ "$(nvm version)" != "$(nvm version default)" ]; then
-#    echo "Reverting to nvm default version"
-#    nvm use default
-#  fi
-#  echo "done"
-#}
-
-#add-zsh-hook chpwd load-nvmrc
-#load-nvmrc
-#COMPOSE_BAKE=true
 export PATH="/opt/homebrew/opt/curl/bin:$PATH"
 
 # Amazon Q post block. Keep at the bottom of this file.
 [[ -f "${HOME}/Library/Application Support/amazon-q/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/amazon-q/shell/zshrc.post.zsh"
+# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
+export PATH="$PATH:$HOME/.rvm/bin"
+export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
+export PATH="/opt/homebrew/opt/grep/libexec/gnubin:$PATH"
+
+# SDK man
+# THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+[[ -s "~/sdkman/bin/sdkman-init.sh" ]] && source "/.sdkman/bin/sdkman-init.sh"

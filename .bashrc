@@ -89,3 +89,6 @@ export EDITOR="$VISUAL"
 # Disable AWS pager https://stackoverflow.com/questions/60122188/how-to-turn-off-the-pager-for-aws-cli-return-value
 export AWS_PAGER=""
 alias k="kubectl"
+
+# Git shortcuts
+alias g=git
