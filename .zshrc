@@ -1,4 +1,11 @@
-source ~/dotfiles/antigen.zsh
+for antigen_file in ~/dotfiles/antigen.zsh /opt/homebrew/share/antigen/antigen.zsh /usr/local/share/antigen/antigen.zsh ~/antigen.zsh; do
+  if [[ -r $antigen_file ]]; then
+    source "$antigen_file"
+    break
+  fi
+done
+unset antigen_file
+if (( $+functions[antigen] )); then
 # ANTIGEN CONFIG BELOW
 antigen use oh-my-zsh
 antigen theme robbyrussell
@@ -10,8 +17,8 @@ antigen bundle kube-ps1
 antigen bundle zsh-users/zsh-autosuggestions
 antigen bundle zsh-users/zsh-history-substring-search
 antigen bundle robbyrussell/oh-my-zsh plugins/z
-antigen bundle
 antigen apply
+fi
 
 # Add k8s target to prompt
 # https://github.com/jonmosco/kube-ps1
@@ -65,7 +72,7 @@ export GO111MODULE=on
 autoload -U colors; colors
 
 # Kube completion
-source <(kubectl completion zsh)
+(( $+commands[kubectl] )) && source <(kubectl completion zsh)
 
 
 # Colorize the ls output ##
@@ -92,10 +99,11 @@ export KUBECTL_EXTERNAL_DIFF="colordiff -N -u"
 export GRADLE_HOME="~/.sdkman/candidates/gradle/current"
 #
 
-source ~/.privaterc
+[[ -r ~/.privaterc ]] && source ~/.privaterc
 
 
-PROMPT="$(kube_ps1)%(?:%{%}➜ :%{%}➜)%{$fg[cyan]%}%~%{$reset_color%} "'$(git_prompt_info)'"
+(( $+functions[git_prompt_info] )) || git_prompt_info() { return 0; }
+PROMPT="%(?:%{%}➜ :%{%}➜)%{$fg[cyan]%}%~%{$reset_color%} "'$(git_prompt_info)'"
 $| "
 
 # ZSH Auto Notify https://github.com/MichaelAquilina/zsh-auto-notify
@@ -107,7 +115,7 @@ AUTO_NOTIFY_IGNORE+=("fly")
 
 alias vkustomize=kustomize
 
-PROMPT='$(kube_ps1)'$PROMPT
+(( $+functions[kube_ps1] )) && PROMPT='$(kube_ps1)'$PROMPT
 
 
 # Configure java
@@ -117,7 +125,7 @@ eval "$(jenv init -)"
 
 alias kubectl="kubecolor"
 
-PATH=$PATH:$(pyenv root)/shims
+(( $+commands[pyenv] )) && PATH=$PATH:$(pyenv root)/shims
 [[ -s "$HOME/.avn/bin/avn.sh" ]] && source "$HOME/.avn/bin/avn.sh" # load avn
 
 export DOCKER_BUILDKIT=1

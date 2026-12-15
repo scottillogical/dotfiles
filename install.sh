@@ -2,6 +2,18 @@
 
 export HOMEBREW_NO_ASK=1
 set -eoux pipefail
+# Install the shell dependency before optional tools can fail.
+brew install --quiet antigen
+antigen="$(brew --prefix antigen)/share/antigen/antigen.zsh"
+if [[ ! -r "$antigen" || ! -s "$antigen" ]]; then
+  echo "Missing Antigen script at $antigen" >&2
+  exit 1
+fi
+local_antigen="$HOME/dotfiles/antigen.zsh"
+if [[ ! -e "$local_antigen" || ( -f "$local_antigen" && ! -s "$local_antigen" ) ]]; then
+  ln -sfn "$antigen" "$local_antigen"
+fi
+
 bundle="$HOME/.vim/bundle"
 mkdir -p "$bundle"
 if [[ ! -f "$bundle/colors/solarized.vim" && ! -f "$bundle/vim-colors-solarized/colors/solarized.vim" ]]; then
@@ -32,7 +44,6 @@ brew install  --quiet jenv \
  watch \
  pyenv \
  rbenv \
- antigen \
  yarn \
  python \
  findutils \
