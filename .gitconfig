@@ -5,6 +5,6 @@
 	schulthess = Scott Schluthess
 
 [alias]
-	co = checkout
+  co = checkout
   cm = commit
   p = push
