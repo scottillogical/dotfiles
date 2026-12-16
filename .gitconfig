@@ -1,0 +1,10 @@
+[user]
+	name = Scott Schulthess
+	email = scottschulthess@gmail.com
+[scott]
+	schulthess = Scott Schluthess
+
+[alias]
+	co = checkout
+  cm = commit
+  p = push
