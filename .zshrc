@@ -164,6 +164,3 @@ export DOCKER_DEFAULT_PLATFORM=linux/amd64
 #load-nvmrc
 #COMPOSE_BAKE=true
 export PATH="/opt/homebrew/opt/curl/bin:$PATH"
-
-# Amazon Q post block. Keep at the bottom of this file.
-[[ -f "${HOME}/Library/Application Support/amazon-q/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/amazon-q/shell/zshrc.post.zsh"

@@ -76,6 +76,7 @@ set laststatus=2
 " Remove ALL autocommands for the current group.
 autocmd!
 
+
 " Text Formatting
 syntax on
 set autoindent             " automatic indent new lines
